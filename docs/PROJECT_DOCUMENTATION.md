@@ -299,5 +299,8 @@ See [TEST_PLAN.md](TEST_PLAN.md). Existing suites cover:
 - Installation and run documentation.
 - Automated test suites.
 - Architecture and milestone reports.
+- Presentation outline and machine-learning slide plan.
 - Presentation infographic.
-- User manual/demo guide: the README and multiplayer guide provide current local instructions; a separate end-user manual is a remaining documentation deliverable.
+- End-user manual and multiplayer demo guide.
+
+See [Documentation index](README.md) for the complete submission map.
