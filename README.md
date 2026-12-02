@@ -80,7 +80,7 @@ For multiplayer testing, connect the backend computer and all mobile devices to 
 ## 1. Clone the Repository
 
 ```powershell
-git clone YOUR_GITHUB_REPOSITORY_URL
+git clone https://github.com/ahmedhassan-ai-dev/competitive-fitness-ai.git
 cd competitive-fitness-ai
 ```
 
@@ -423,6 +423,15 @@ The health-only `app.main:app` entry point does not mount authentication, workou
 
 ## System Documentation
 
+- [Documentation index](docs/README.md) - complete project submission map.
+- [Project proposal](docs/PROJECT_PROPOSAL.md) - objectives and scope.
+- [Project plan](docs/PROJECT_PLAN.md) - timeline, roles, KPIs and risks.
+- [Literature review](docs/LITERATURE_REVIEW.md) - ML and technology review.
+- [Requirements](docs/REQUIREMENTS.md) - stakeholders, stories and functional requirements.
+- [System design](docs/SYSTEM_DESIGN.md) - architecture and UML-style diagrams.
+- [API documentation](docs/API_DOCUMENTATION.md) - REST endpoints.
+- [Deployment guide](docs/DEPLOYMENT.md) - setup and execution.
+- [User manual](docs/USER_MANUAL.md) - end-user instructions.
 - [Project documentation](docs/PROJECT_DOCUMENTATION.md) - requirements, scope, architecture and implementation status.
 - [Test plan](docs/TEST_PLAN.md) - test cases and quality gates.
 - [Mobile README](apps/mobile/README.md) - Android, camera and pose setup.
