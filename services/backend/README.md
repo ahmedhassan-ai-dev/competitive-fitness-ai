@@ -1,5 +1,9 @@
 # Backend authentication foundation
 
+The configured FastAPI application also serves workout-history and friends-room
+routers. Authentication, workouts and rooms are mounted only by
+`app.main:create_configured_app`; `app.main:app` remains the health-only scaffold.
+
 Checkpoint 2 adds lazy synchronous PostgreSQL resources, User metadata and an
 initial Alembic migration. Checkpoint 2.5 validates it only in disposable PostgreSQL.
 Checkpoint 3 adds v1 registration/login, Argon2id, JWT access tokens and a reusable

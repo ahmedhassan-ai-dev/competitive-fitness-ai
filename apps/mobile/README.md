@@ -1,9 +1,10 @@
 # Competitive Fitness mobile
 
-Material 3 Android-first MVP. Workout sessions can run on-device MediaPipe pose
-tracking for squat and push-up reps. Authentication, backend workout/challenge
-flows, accepted scores and WebSockets remain unconnected. No Flutter packages were
-added; Android uses CameraX and MediaPipe Tasks.
+Material 3 Android-first MVP with on-device MediaPipe pose tracking for Squat,
+Push-up, Jumping Jack and Plank activity. The app supports real FastAPI
+authentication and workout/room API flows. Multiplayer room snapshots refresh
+by polling; WebSocket live updates are not implemented. No third-party state
+management or networking package was added; Android uses CameraX and MediaPipe Tasks.
 
 ## Run and check
 
@@ -31,6 +32,7 @@ uses 720x1280 physical pixels at density 320
   password. Submission shows loading then opens the demo. It creates no identity;
   credentials are neither sent nor saved.
 - Home -> Start workout -> Squat or Push-up -> Preparation -> Practice -> Summary.
+- Challenges -> Create or join a room -> Start/finish as owner -> Submit a workout -> refresh leaderboard.
 - Camera permission is requested only after tapping Enable camera. Pose inference
   and rep counting run locally; frames are not uploaded or saved. The preview draws
   a body-joint skeleton when the selected joints are visible. The first use requires
@@ -71,14 +73,14 @@ its assertions and now mounts that screen explicitly.
 
 `../../packages/contracts/v1` remains authoritative; wire version is 1.0.0.
 
-1. Replace form delays with `/api/v1/auth/register` and `/auth/token`. Handle ApiError,
-   expiry and secure token lifecycle without retaining passwords. Current success
-   means opening a demo only.
-2. Create/complete server WorkoutSession objects. Convert detected reps to shared
-   RepEvent objects with session sequencing, then submit them in order with
-   idempotent retries. The display timer uses whole foreground seconds, not the
-   monotonic capture clock used for pose/rep timestamps.
-3. Generate shared RepEvent objects and connect them to workout creation/submission.
+1. `/api/v1/auth/register` and `/api/v1/auth/token` are connected. JWT lifecycle is
+   currently memory-only and expires after 900 seconds; secure persistent storage,
+   refresh and revocation remain follow-up work.
+2. Completed workouts are submitted to `/api/v1/workouts`. Server rep-event
+   sequencing and WebSocket challenge score updates are not implemented yet.
+   The display timer uses whole foreground seconds, not the monotonic capture clock
+   used for pose/rep timestamps.
+3. Generate shared RepEvent objects and connect them to server-validated workout submission.
    Current Android inference uses the upstream MediaPipe Lite model and emits
    normalized, upright image landmarks for both sides; the Dart counter fixes the
    most visible side for the session. The reference app thresholds are used
@@ -88,9 +90,10 @@ its assertions and now mounts that screen explicitly.
    omitted; as in the reference script, visibility/presence scores do not gate
    angle-based counts. Missing pose frames do not rearm the counter. No server
    scores are sent.
-4. Replace fixture loads with member-scoped challenge REST data; implement joining
-   and creation against the server lifecycle. There is no local score-write operation.
-5. Apply newer ScoreUpdate snapshots by revision; never add snapshot totals. Accepted
-   scores remain server-authoritative. Joining/live updates are descriptive placeholders.
-6. Add server-backed history and restoration. State currently resets on restart;
+4. Member-scoped room REST data is implemented with create/join/start/finish.
+   Room leaderboards refresh by polling; local score writes remain prohibited.
+5. WebSocket `ScoreUpdate` revision handling is not implemented. When added,
+   replace totals only with a newer server snapshot rather than adding revisions.
+6. Server workout history APIs exist. Mobile history/restoration and token restoration
+   remain follow-up work. Workout state currently resets on restart;
    leaving unfinished practice discards it after confirmation.

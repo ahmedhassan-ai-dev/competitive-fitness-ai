@@ -19,6 +19,19 @@ Built as a Computer Science graduation project.
 
 > **MVP note:** Exercise results are reported by the mobile device and are not independently verified against cheating. Very fast movements may occasionally be missed.
 
+## Project Status
+
+FitArena is an Android-first MVP. The implemented vertical slice includes:
+
+- Flutter Android UI, authentication flows, local workout tracking and friends rooms.
+- Real FastAPI registration/login with Argon2id password hashes and JWT access tokens.
+- PostgreSQL workout history and private challenge rooms.
+- Four exercise choices: Squat, Push-up, Jumping Jack and Plank.
+- Device-reported workout submission and 2–12 player leaderboard snapshots.
+- Alembic migrations and automated backend/mobile/contract tests.
+
+Not yet production-ready: HTTPS deployment, refresh/revocation, secure persistent token storage, server-side rep verification, WebSocket live score updates and challenge anti-cheat controls.
+
 ## Tech Stack
 
 | Layer | Technologies |
@@ -362,7 +375,62 @@ Run these commands from their respective directories.
 - Very fast push-ups and some squat variations may not be detected reliably.
 - Login tokens currently expire after 15 minutes.
 - Local multiplayer requires devices to reach the same backend server.
+- Room leaderboards refresh by polling; server-verified WebSocket score updates are not implemented.
+- Tokens are memory-only in the Flutter MVP; no refresh or persistent secure storage.
+- No production hosting/deployment link is included in the repository.
 - Production deployment needs HTTPS, token renewal and security hardening.
+
+## Architecture and API
+
+```text
+Flutter/Dart Android UI
+        |
+        v
+FastAPI REST API
+        |
+        +--> Argon2id / JWT authentication
+        +--> Workout history
+        +--> Private rooms and submissions
+        |
+        v
+PostgreSQL
+
+CameraX -> MediaPipe landmarks -> Exercise state machine -> local workout result
+```
+
+- Mobile: Flutter, Dart, Material 3, Android CameraX and native MediaPipe.
+- Backend: Python, FastAPI, SQLAlchemy, Pydantic, Alembic and PyJWT.
+- Database: PostgreSQL.
+- Shared contracts: versioned Pydantic models and generated JSON artifacts.
+- Deployment during development: Docker Desktop for PostgreSQL and FastAPI on a trusted LAN.
+
+Main API route groups:
+
+| Route group | Purpose |
+|---|---|
+| `GET /api/v1/health` | Health check |
+| `/api/v1/auth/*` | Register and login |
+| `/api/v1/exercises` | Exercise catalog |
+| `/api/v1/workouts/*` | Create and list authenticated device-reported workouts |
+| `/api/v1/rooms/*` | Create, join, start, finish and submit to private rooms |
+
+Interactive API documentation is available when the configured FastAPI application is running:
+
+- Swagger UI: `http://PC_IP:8000/docs`
+- OpenAPI JSON: `http://PC_IP:8000/openapi.json`
+
+The health-only `app.main:app` entry point does not mount authentication, workouts or rooms. Use `app.main:create_configured_app` with valid environment settings.
+
+## System Documentation
+
+- [Project documentation](docs/PROJECT_DOCUMENTATION.md) - requirements, scope, architecture and implementation status.
+- [Test plan](docs/TEST_PLAN.md) - test cases and quality gates.
+- [Mobile README](apps/mobile/README.md) - Android, camera and pose setup.
+- [Backend README](services/backend/README.md) - FastAPI, database and authentication setup.
+- [Multiplayer guide](RUN_MULTIPLAYER.md) - LAN setup and two-device demo.
+- [Shared contracts](packages/contracts/README.md) - versioning and wire rules.
+- [Architecture decision](docs/decisions/ADR-001-platform.md) - Android-first architecture.
+- [Reports](docs/reports/) - milestone reports and validation evidence.
 
 ## Team Workflow
 

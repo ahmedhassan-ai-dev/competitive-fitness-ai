@@ -1,5 +1,9 @@
 # Exercise catalog and workout-history API — FEATURE-002A
 
+> Status update: the mobile app now creates and submits authenticated completed
+> workouts through these routes and can attach them to friends rooms. The backend
+> records remain `device_reported`; server-side rep-event verification is not implemented.
+
 ## Live endpoints (configured application only)
 
 - `GET /api/v1/exercises` — catalog with `id`, `metric`, suggested view and whether challenges are enabled.
